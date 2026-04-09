@@ -1,0 +1,16 @@
+{
+  "name": "antigravity",
+  "version": "1.0.0",
+  "description": "StadiumFlow AI is a pure, client-side web application designed to simulate large sporting venue crowd operations and provide actionable, AI-driven recommendations in real-time. By leveraging the **Google Cloud Vertex AI** REST API and the **Gemini 2.5 Pro** model, this copilot intelligently guides stadium staff to mitigate congestion, reduce queue times, and guarantee top-tier attendee experiences.",
+  "main": "app.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.3.0",
+    "jest-environment-jsdom": "^30.3.0"
+  }
+}

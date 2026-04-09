@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StadiumFlow AI – Crowd Optimization Copilot</title>
+    <!-- Google Fonts for modern typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header class="app-header">
+            <div class="title-container">
+                <h1>StadiumFlow AI</h1>
+                <span class="subtitle">Crowd Optimization Copilot</span>
+            </div>
+            <div class="api-settings">
+                <label for="projectId" class="sr-only">GCP Project ID</label>
+                <input type="text" id="projectId" placeholder="GCP Project ID" aria-label="GCP Project ID" class="input-glass">
+                <label for="region" class="sr-only">Region</label>
+                <input type="text" id="region" placeholder="Region (e.g. us-central1)" aria-label="GCP Region" class="input-glass">
+                <label for="accessToken" class="sr-only">Access Token</label>
+                <input type="password" id="accessToken" placeholder="Bearer Access Token" aria-label="Bearer Access Token" class="input-glass">
+            </div>
+        </header>
+
+        <main class="main-layout">
+            <!-- Left Panel: Stadium State -->
+            <section class="panel left-panel glass-panel" aria-labelledby="state-heading">
+                <h2 id="state-heading">Stadium State</h2>
+                <div class="sliders-container">
+
+                    <div class="control-group">
+                        <label for="gateA">Gate A Occupancy</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="gateA" min="0" max="5000" value="3500">
+                            <span class="value-display" id="gateAValue">3500</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="gateB">Gate B Occupancy</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="gateB" min="0" max="5000" value="2000">
+                            <span class="value-display" id="gateBValue">2000</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="food1">Food Stall 1 Wait Time (min)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="food1" min="0" max="30" value="10">
+                            <span class="value-display" id="food1Value">10</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="food2">Food Stall 2 Wait Time (min)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="food2" min="0" max="30" value="5">
+                            <span class="value-display" id="food2Value">5</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="washroomA">Washroom A Wait Time (min)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="washroomA" min="0" max="20" value="4">
+                            <span class="value-display" id="washroomAValue">4</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button id="runBtn" class="primary-btn" aria-busy="false" aria-live="polite">
+                    <span class="btn-text">Run AI Optimization</span>
+                    <div class="spinner loader-hidden" id="btnSpinner" aria-hidden="true"></div>
+                </button>
+                <div id="errorMsg" class="error-text" role="alert" aria-live="assertive"></div>
+            </section>
+
+            <!-- Right Panel: AI Recommendation -->
+            <article class="panel right-panel glass-panel" aria-labelledby="recommendation-heading">
+                <h2 id="recommendation-heading">AI Recommendation</h2>
+                <div id="recommendationContent" class="recommendation-content empty-state" aria-live="polite" aria-atomic="false">
+                    <p class="placeholder-text">Run the optimization to see AI insights.</p>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <!-- Template for Recommendation Result -->
+    <template id="resultTemplate">
+        <div class="result-block risk-level-block">
+            <h3>Risk Level</h3>
+            <p id="resRiskLevel"></p>
+        </div>
+        <div class="result-block">
+            <h3>Problems Detected</h3>
+            <ul id="resProblems"></ul>
+        </div>
+        <div class="result-block">
+            <h3>10-Minute Prediction</h3>
+            <p id="resPrediction"></p>
+        </div>
+        <div class="result-block">
+            <h3>Recommended Actions</h3>
+            <ul id="resActions"></ul>
+        </div>
+        <div class="result-block highlight-block">
+            <h3>Message to Attendees</h3>
+            <p id="resMessage" class="attendee-msg"></p>
+        </div>
+        <div class="result-block">
+            <h3>Operational Suggestions</h3>
+            <ul id="resSuggestions"></ul>
+        </div>
+    </template>
+
+    <script src="app.js?v=2"></script>
+</body>
+
+</html>

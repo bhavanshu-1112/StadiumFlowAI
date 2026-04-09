@@ -1,0 +1,5 @@
+# Ignore environment variables containing production secrets
+
+.env
+jest_error.json
+node_modules
