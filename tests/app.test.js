@@ -2,19 +2,23 @@
  * @jest-environment jsdom
  */
 
-const { gatherStadiumState, validateCredentials } = require('../app.js');
+const { gatherStadiumState, callBackendCloudFunction, cacheDOM } = require('../app.js');
 
 describe('StadiumFlow AI - Logic and Validation Tests', () => {
     
     beforeEach(() => {
         // Setup a mock DOM for the test utilizing our exact slider IDs
         document.body.innerHTML = `
+            <select id="eventPhase">
+                <option value="Match-Time" selected>Match-Time</option>
+            </select>
             <input type="range" id="gateA" min="0" max="5000">
             <input type="range" id="gateB" min="0" max="5000">
             <input type="range" id="food1" min="0" max="50">
             <input type="range" id="food2" min="0" max="50">
             <input type="range" id="washroomA" min="0" max="20">
         `;
+        cacheDOM();
         document.getElementById('gateA').value = "4500";
         document.getElementById('gateB').value = "1500";
         document.getElementById('food1').value = "25";
@@ -24,12 +28,15 @@ describe('StadiumFlow AI - Logic and Validation Tests', () => {
 
     afterEach(() => {
         document.body.innerHTML = '';
+        jest.clearAllMocks();
+        delete global.fetch;
     });
 
     test('gatherStadiumState correctly parses numeric inputs from DOM', () => {
         const state = gatherStadiumState();
         
         expect(state).toHaveProperty('timestamp');
+        expect(state.eventPhase).toBe("Match-Time");
         
         // Assert Gates logic
         expect(state.gates.length).toBe(2);
@@ -46,23 +53,21 @@ describe('StadiumFlow AI - Logic and Validation Tests', () => {
         expect(state.facilities[0].waitTimeMinutes).toBe(8);
     });
 
-    test('validateCredentials throws standard error when fields are missing', () => {
-        expect(() => {
-            validateCredentials("", "us-central1", "valid-token");
-        }).toThrow("Please provide Project ID, Region, and Access Token.");
+    test('callBackendCloudFunction perfectly formats POST request to backend', async () => {
+        global.fetch = jest.fn(() =>
+            Promise.resolve({
+                ok: true,
+                json: () => Promise.resolve({ riskLevel: "Critical" }),
+            })
+        );
         
-        expect(() => {
-            validateCredentials("project-abc", "", "valid-token");
-        }).toThrow("Please provide Project ID, Region, and Access Token.");
+        const mockState = { eventPhase: "Match-Time", gates: [] };
+        const data = await callBackendCloudFunction(mockState, null);
         
-        expect(() => {
-            validateCredentials("project-abc", "us-central1", "");
-        }).toThrow("Please provide Project ID, Region, and Access Token.");
-    });
-
-    test('validateCredentials accepts valid fields', () => {
-        expect(() => {
-            validateCredentials("awesome-project", "us-central1", "ya29.xx.xx");
-        }).not.toThrow();
+        expect(global.fetch).toHaveBeenCalledWith('/api/optimizeCrowd', expect.objectContaining({
+            method: 'POST',
+            body: JSON.stringify(mockState)
+        }));
+        expect(data.riskLevel).toBe("Critical");
     });
 });

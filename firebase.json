@@ -5,6 +5,15 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/optimizeCrowd",
+        "function": "optimizeCrowd"
+      }
     ]
+  },
+  "functions": {
+    "source": "functions"
   }
 }

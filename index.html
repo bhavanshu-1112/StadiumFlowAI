@@ -25,12 +25,13 @@
                 <span class="subtitle">Crowd Optimization Copilot</span>
             </div>
             <div class="api-settings">
-                <label for="projectId" class="sr-only">GCP Project ID</label>
-                <input type="text" id="projectId" placeholder="GCP Project ID" aria-label="GCP Project ID" class="input-glass">
-                <label for="region" class="sr-only">Region</label>
-                <input type="text" id="region" placeholder="Region (e.g. us-central1)" aria-label="GCP Region" class="input-glass">
-                <label for="accessToken" class="sr-only">Access Token</label>
-                <input type="password" id="accessToken" placeholder="Bearer Access Token" aria-label="Bearer Access Token" class="input-glass">
+                <label for="eventPhase" class="sr-only">Event Phase</label>
+                <select id="eventPhase" class="input-glass" aria-label="Event Phase">
+                    <option value="Pre-game">Pre-game (Arriving)</option>
+                    <option value="Match-Time">Match-Time</option>
+                    <option value="Halftime">Halftime Rush</option>
+                    <option value="Post-game">Post-game (Exiting)</option>
+                </select>
             </div>
         </header>
 
